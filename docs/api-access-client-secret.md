@@ -43,10 +43,10 @@ POST {token_endpoint}
 Authorization: Basic base64({client_id}:{client_secret})
 Content-Type: application/x-www-form-urlencoded
 
-grant_type=client_credentials
+grant_type=client_credentials&audience=backend-api
 ```
 
-The token broker uses the default audience for your tenant. The examples in this repo set `audience=backend-api` internally via `.env` -- you do not need to configure this.
+Always send `audience=backend-api`, the audience of the Performativ API. Without it the request fails with `invalid_scope`. The examples in this repo read it from `TOKEN_AUDIENCE` in `.env`.
 
 ### curl Example
 
@@ -58,7 +58,7 @@ TOKEN_URL="https://token-broker.example.com/oauth/token"
 TOKEN=$(curl -s -X POST "$TOKEN_URL" \
   -u "$CLIENT_ID:$CLIENT_SECRET" \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "grant_type=client_credentials" \
+  -d "grant_type=client_credentials&audience=backend-api" \
   | jq -r '.access_token')
 ```
 

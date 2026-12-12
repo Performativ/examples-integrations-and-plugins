@@ -62,7 +62,7 @@ chmod 600 plugin-cert.pem
 curl -s -X POST "https://token-broker.example.com/oauth/token" \
   --cert plugin-cert.pem \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "grant_type=client_credentials&client_id=plg:my-plugin-42"
+  -d "grant_type=client_credentials&client_id=plg:my-plugin-42&audience=backend-api"
 ```
 
 Note: With mTLS, the `client_id` is sent in the request body (not as Basic auth). The client certificate provides the authentication.
@@ -110,7 +110,7 @@ HttpRequest tokenRequest = HttpRequest.newBuilder()
     .uri(URI.create("https://token-broker.example.com/oauth/token"))
     .header("Content-Type", "application/x-www-form-urlencoded")
     .POST(HttpRequest.BodyPublishers.ofString(
-        "grant_type=client_credentials&client_id=plg:my-plugin-42"))
+        "grant_type=client_credentials&client_id=plg:my-plugin-42&audience=backend-api"))
     .build();
 
 HttpResponse<String> response = client.send(tokenRequest, HttpResponse.BodyHandlers.ofString());
